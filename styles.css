@@ -1,0 +1,652 @@
+/* ======================== */
+/*        RESET + ROOT      */
+/* ======================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-yellow: #f0c000;
+  --dark-bg: #1e1e2f;
+  --light-bg: #f9f9f9;
+  --text-light: #ffffff;
+  --text-muted: #ccc;
+  --max-width: 800px;
+  --border-radius: 8px;
+  --header-height: 50px;
+  padding-top: calc(var(--header-height));
+
+}
+
+/* ======================== */
+/*         BASE STYLES      */
+/* ======================== */
+body {
+  font-family: 'Segoe UI', Tahoma, Verdana;
+  background-color: #0b0f1a;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 3rem;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.2rem;
+}
+
+input,
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: none;
+}
+
+/* ======================== */
+/*        HEADER/NAV        */
+/* ======================== */
+.main-header {
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 50px;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid white;
+  transition: top 0.3s ease-in-out;
+}
+
+.navbar {
+  height: 50px;
+  font-size: 1rem;
+  display: flex;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-menu li {
+  position: relative;
+  padding: 8px;
+}
+
+.header-links a,
+.nav-menu a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 12px;
+  display: block;
+}
+
+.header-links a {
+  margin: 0 10px;
+}
+
+.nav-menu a:hover {
+  color: var(--primary-yellow);
+  border-radius: 5px;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #111;
+  padding: 10px 0;
+  border-radius: 8px;
+  min-width: 160px;
+  z-index: 999;
+  list-style: none;
+}
+
+.dropdown-menu li {
+  width: 100%;
+}
+
+.dropdown-menu a {
+  padding: 10px 15px;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Login Button */
+#login {
+  color: var(--primary-yellow);
+  border: 1px solid var(--primary-yellow);
+  border-radius: 20px;
+}
+
+#login:hover {
+  color: white;
+}
+
+/* ======================== */
+/*         FOOTER           */
+/* ======================== */
+.site-footer {
+  width: 100%;
+  height: 50px;
+  background-color: var(--primary-yellow);
+  color: black;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer p {
+  color: black;
+  font-size: 17px;
+}
+
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  margin-top: 0.5rem;
+}
+
+.footer-links a {
+  color: black;
+  margin: 0 0.5rem;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+/* ======================== */
+/*      VIDEO BACKGROUND    */
+/* ======================== */
+.video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -1;
+}
+
+#bgVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ======================== */
+/*        HERO SECTION      */
+/* ======================== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero video,
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero video {
+  object-fit: cover;
+  z-index: 1;
+}
+
+.video-overlay {
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--primary-yellow);
+  text-align: center;
+  font-size: 2rem;
+  text-shadow: 1px 1px 5px #000;
+  z-index: 3;
+}
+
+/* ======================== */
+/*        PAGE STYLES       */
+/* ======================== */
+.main_body {
+  width: 100%;
+}
+
+.logo {
+  margin-top: 6px;
+  width: 60px;
+  height: auto;
+}
+
+.main_mission {
+  margin-top: 50px;
+}
+
+/* === Waitlist === */
+.waitlist-hero {
+  background-image: url('Home_page_image.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.waitlist-container {
+  color: #fff;
+  text-align: center;
+  max-width: 600px;
+  padding: 2rem;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+}
+
+.waitlist-container h2 {
+  color: var(--primary-yellow);
+}
+
+.waitlist-container p {
+  color: var(--text-muted);
+}
+
+.waitlist-form input {
+  background: #2c2c3e;
+  border: 1px solid #444;
+  color: white;
+}
+
+.waitlist-form button {
+  background-color: var(--primary-yellow);
+  color: black;
+  font-weight: bold;
+}
+
+.waitlist-form button:hover {
+  background-color: #d4a700;
+}
+
+/* === Our Mission Page === */
+.our_mission_bg {
+  background-image: url('Images/Our_mission_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.mission-overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 3rem;
+  border-radius: 16px;
+  max-width: 500px;
+  text-align: center;
+  z-index: 2;
+}
+
+/* === Circle Owner Page === */
+.owner-page {
+  padding: 2rem;
+  max-width: 800px;
+  margin: auto;
+}
+
+.owner-page h1,
+.owner-page h2 {
+  color: var(--primary-yellow);
+}
+
+.owner-page ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.owner-page ul li::before {
+  content: "• ";
+  color: #00bfff;
+  font-weight: bold;
+}
+
+.owner-page form input,
+.owner-page form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.owner-page button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-yellow);
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* === How It Works Page === */
+.waitlist-hero {
+  background-image: url('Images/How_it_works.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* === Contact Page === */
+.contact-container {
+  max-width: 600px;
+  margin: 4rem auto;
+  padding: 1rem;
+  text-align: left;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.contact-form button {
+  padding: 0.75rem;
+  font-size: 1rem;
+  background-color: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background-color: #34495e;
+}
+
+/* === FAQ Page === */
+.faq-container {
+  max-width: 800px;
+  margin: 4rem auto;
+  padding: 1rem;
+}
+
+.faq {
+  margin-bottom: 2rem;
+}
+
+.faq h2 {
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+/* === Explore Circles Page === */
+.explore-container {
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 1rem;
+}
+
+.circle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.circle-card {
+  background-color: var(--dark-bg);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.circle-card:hover {
+  transform: translateY(-5px);
+}
+
+.circle-card h2 {
+  color: #f5c518;
+}
+
+.circle-card a {
+  color: #00b4d8;
+  text-decoration: underline;
+}
+
+/* === Login Page === */
+.login_body {
+  padding-top: 200px;
+}
+
+.form-container {
+  max-width: 400px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: var(--dark-bg);
+  color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.form-container h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  margin-top: 1rem;
+}
+
+form input {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 6px;
+  margin-top: 0.3rem;
+}
+
+form button {
+  margin-top: 2rem;
+  padding: 0.75rem;
+  background-color: #f5c518;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* === Privacy Policy Page === */
+.privacy-policy {
+  padding: 4rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.policy-container h1,
+.policy-container h2 {
+  color: var(--primary-yellow);
+}
+
+.policy-container p,
+.policy-container li {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.policy-container ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.policy-container a {
+  color: var(--primary-yellow);
+  text-decoration: underline;
+}
+
+.policy-container a:hover {
+  text-decoration: none;
+}
+
+/* === Terms of Service Page === */
+.terms-main {
+  padding: 4rem 1rem;
+  background-color: var(--light-bg);
+  color: #222;
+  line-height: 1.6;
+}
+
+.terms-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.terms-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.terms-container h2 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  color: #555;
+}
+
+/* === Download App Page === */
+.download-app-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1rem;
+  background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+  min-height: 70vh;
+  text-align: center;
+}
+
+.download-app-container {
+  max-width: 600px;
+}
+
+.download-app-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #222;
+}
+
+.download-app-container p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: #444;
+}
+
+.store-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.store-btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background-color: var(--primary-yellow);
+  color: #000;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.store-btn:hover {
+  background-color: #d4a800;
+}
+
+/* ======================== */
+/*         MEDIA QUERIES    */
+/* ======================== */
+@media (max-width: 600px) {
+  .waitlist-hero {
+    height: auto;
+    padding: 3rem 1rem;
+  }
+
+  .mission-overlay {
+    padding: 1.5rem;
+    max-width: 90%;
+  }
+
+  .mission-overlay h1 {
+    font-size: 1.8rem;
+  }
+
+  .mission-overlay p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px;
+  }
+
+  form,
+  #about {
+    padding: 20px;
+  }
+}

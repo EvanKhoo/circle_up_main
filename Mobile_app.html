@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"  />
+    <meta name="viewport" content ="width=device-width, initial-scale=1.0" />
+    <title>Circle Up</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="Images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="Images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Images/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <ul class="nav-menu">
+                <li>
+                    <a href="Circle_up.html">
+                        <img class="logo" src="Images/Circle_up_transparent.png" alt="Circle Up Company Logo">
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="Our_mission.html">Our Vision</a>
+                <ul class="dropdown-menu">
+                    <li><a href="Our_mission.html">Our Mission</a></li>
+                    <li><a href="How_it_works.html">How It Works</a></li>
+                </ul>
+                </li>
+                <li><a href="Explore_circles.html">Explore Circles</a></li>
+                <li class="dropdown">
+                    <a href="Become_circle_owner.html">Circle Owner</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="Become_circle_owner.html">Become a Circle Owner</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="Contact_us.html">Contact</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="Contact_us.html">Contact Us</a></li>
+                        <li><a href="Faq.html">FAQ</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a id="login" href="Login.html">Login/Sign Up</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main class="download-app-page">
+        <section class="download-app-container">
+          <h1>Get the Circle Up App</h1>
+          <p>Invest on the go. Download our app and take your circles wherever you are.</p>
+          <div class="store-buttons">
+            <a href="#" class="store-btn">Coming Soon to App Store</a>
+            <a href="#" class="store-btn">Coming Soon to Google Play</a>
+          </div>
+        </section>
+      </main>
+    <footer class="site-footer">
+        <div class="footer-content">
+          <p>&copy; 2025 Circle Up. All rights reserved.</p>
+          <div class="footer-links">
+            <a href="Privacy_policy.html">Privacy Policy</a>
+            <a href="Terms_of_service.html">Terms of Service</a>
+            <a href="#">Download Mobile App</a> <!-- replace with store link later -->
+          </div>
+        </div>
+      </footer>      
+    <script>
+        let lastScrollTop = 0;
+        const header = document.querySelector('.main-header');
+      
+        window.addEventListener('scroll', function () {
+          let scrollTop = window.scrollY || document.documentElement.scrollTop;
+          
+          if (scrollTop > lastScrollTop) {
+            // Scrolling down
+            header.style.top = '-100px'; // hide
+          } else {
+            // Scrolling up
+            header.style.top = '0'; // show
+          }
+          
+          lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // For Mobile or negative scrolling
+        });
+      </script>      
+</body>
+</html>
